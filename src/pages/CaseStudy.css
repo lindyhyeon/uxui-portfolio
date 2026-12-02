@@ -1,0 +1,1283 @@
+/*
+ * JOI case study — editorial layout.
+ * Content column: 1216px max; prose: ~42rem; visuals may use the full column.
+ */
+.cs {
+  --cs-max: 76rem; /* 1216px */
+  --cs-prose: 42rem; /* 672px */
+  --cs-gap: clamp(3.5rem, 2rem + 6vw, 8rem); /* 56px mobile → ~120px desktop */
+  --cs-accent: #3d5bd9; /* JOI blue — 5.7:1 on white; used sparingly */
+  --cs-accent-soft: #eef1fd;
+  --cs-surface: #f4f4f2;
+  --cs-feature-bg: #f5f6fa; /* faint JOI-blue tint for the featured section */
+  --cs-placeholder: #f7f7f5;
+  --cs-placeholder-line: #cfcfca;
+  --cs-body: #45453f;
+  --cs-nav-h: 3.25rem;
+}
+
+.cs-wrap {
+  padding-inline: max(var(--gutter), calc((100% - var(--cs-max)) / 2));
+}
+
+/* Anchor targets clear the sticky header (+ section nav on desktop). */
+.page-case {
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+}
+
+@media (min-width: 64rem) {
+  .page-case {
+    scroll-padding-top: calc(var(--header-h) + 3.25rem + var(--space-6));
+  }
+}
+
+/* ——— Type ——— */
+.cs-eyebrow,
+.cs-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.cs-label--accent {
+  color: var(--cs-accent);
+}
+
+.cs-h1 {
+  max-width: 18ch;
+  margin-top: var(--space-4);
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); /* 36 → 68px */
+  font-weight: var(--weight-medium);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.cs-subtitle {
+  max-width: 34em;
+  margin-top: var(--space-5);
+  font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.5rem); /* 19 → 24px */
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--color-text-muted);
+}
+
+.cs-h2 {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem); /* 28 → 44px */
+  font-weight: var(--weight-medium);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.cs-h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.cs-h4 {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.cs-prose {
+  display: grid;
+  gap: 1em;
+  max-width: var(--cs-prose);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); /* 17 → 18px */
+  line-height: 1.65;
+  color: var(--cs-body);
+}
+
+.cs-index {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.cs-note {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.cs-statement {
+  max-width: 28em;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--cs-accent);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.cs-selected {
+  margin-left: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--cs-accent);
+}
+
+/* ——— Back links ——— */
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.cs-back:hover {
+  color: var(--color-text);
+}
+
+.cs-back span {
+  transition: transform var(--dur) var(--ease);
+}
+
+.cs-back:hover span {
+  transform: translateX(-3px);
+}
+
+/* ——— Hero ——— */
+.cs-hero {
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-bottom: var(--cs-gap);
+}
+
+.cs-hero .cs-eyebrow {
+  margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+
+.cs-hero__grid {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.cs-meta {
+  display: grid;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.cs-meta__row {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-meta__row:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-meta dt {
+  color: var(--color-text-muted);
+}
+
+.cs-meta dd {
+  display: grid;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.cs-hero__figure {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.cs-contrib {
+  display: grid;
+  gap: var(--space-6);
+  margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-contrib__item {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-contrib__item p {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .cs-contrib {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .cs-hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 2rem + 4vw, 7rem);
+    align-items: start;
+  }
+}
+
+/* ——— Section navigation ——— */
+.cs-nav {
+  border-block: 1px solid var(--color-line);
+  background: var(--color-bg);
+}
+
+.cs-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 0.5rem + 2vw, 2.25rem);
+  margin: 0;
+  list-style: none;
+}
+
+.cs-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cs-nav-h);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition:
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.cs-nav__link:hover {
+  color: var(--color-text);
+}
+
+.cs-nav__link[aria-current] {
+  color: var(--color-text);
+  box-shadow: inset 0 -2px 0 var(--cs-accent);
+}
+
+/* Sticky under the site header on larger screens only; on phones it stays in the flow. */
+@media (min-width: 64rem) {
+  .cs-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 40;
+  }
+}
+
+/* ——— Sections ——— */
+.cs-body {
+  padding-bottom: var(--cs-gap);
+}
+
+.cs-section {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  padding-top: var(--cs-gap);
+  /* Jump links land on the section label, not on the empty space above it. */
+  scroll-margin-top: calc(var(--cs-gap) * -1 + var(--space-5));
+}
+
+.cs-section--feature {
+  /* Same as other sections: its outer margin isn't part of the scroll target. */
+  scroll-margin-top: calc(var(--cs-gap) * -1 + var(--space-5));
+}
+
+.cs-head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cs-head__main {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 64rem) {
+  /* Left rail for labels, right column for headline and prose. */
+  .cs-head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .cs-head > .cs-eyebrow {
+    padding-top: 0.6em;
+  }
+}
+
+.cs-head--follow {
+  margin-top: var(--space-2);
+}
+
+.cs-eyebrow--as-heading {
+  margin: 0;
+}
+
+/* ——— Grids ——— */
+.cs-cols {
+  display: grid;
+  gap: var(--space-7) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .cs-cols--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .cs-cols--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cs-col {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-col p {
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.cs-split {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .cs-split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-6);
+  }
+
+  .cs-split > :first-child {
+    grid-column: 2;
+  }
+
+  .cs-split > :nth-child(2) {
+    grid-column: 2;
+  }
+}
+
+/* ——— Discovery: CES photos + observation → interpretation ——— */
+.cs-photos {
+  margin: 0;
+}
+
+.cs-photos .cs-pair {
+  gap: var(--space-3) var(--space-3);
+}
+.cs-findings__head {
+  display: none;
+}
+
+.cs-findings__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-finding {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-finding p {
+  display: grid;
+  gap: var(--space-1);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.cs-finding__obs {
+  color: var(--color-text-muted);
+}
+
+.cs-finding__int {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.cs-finding__tag {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.cs-finding__arrow {
+  display: none;
+}
+
+.cs-findings .cs-note {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .cs-findings__head {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+    padding-bottom: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .cs-findings__head span:first-child {
+    grid-column: 2;
+  }
+
+  .cs-findings__head span:last-child {
+    grid-column: 4;
+  }
+
+  .cs-finding {
+    grid-template-columns: 3rem minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0;
+  }
+
+  .cs-finding__tag {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cs-finding__arrow {
+    display: block;
+    color: var(--color-text-muted);
+  }
+}
+
+/* ——— Focus: use cases + Detect → Identify → Act ——— */
+.cs-tasks {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-task:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-task__word {
+  min-width: 5.5em;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.cs-task:not(:last-child) .cs-task__word::after {
+  content: " →";
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.cs-task__text {
+  color: var(--color-text-muted);
+}
+
+/* ——— Problem: annotated screenshot + existing path ——— */
+.cs-annotated {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.cs-annotations {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.cs-annotations li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.cs-marker {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+@media (min-width: 64rem) {
+  .cs-annotated {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    align-items: end;
+  }
+}
+
+.cs-pathbox {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-flow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+}
+
+.cs-flow__step:not(:last-child)::after {
+  content: "↓";
+  margin-left: 1rem;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.cs-pathbox .cs-flow__label {
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+}
+
+@media (min-width: 48rem) {
+  .cs-flow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .cs-flow__step {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cs-flow__step:not(:last-child)::after {
+    content: "→";
+    margin-left: var(--space-1);
+  }
+}
+
+.cs-flow--accent .cs-flow__step:last-child .cs-flow__label {
+  color: var(--cs-accent);
+}
+
+/* ——— Decisions ——— */
+.cs-compare {
+  margin: 0;
+}
+
+.cs-option {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.cs-option .case-figure {
+  margin-bottom: var(--space-3);
+}
+
+/* Selected option: a thin accent rule above the image, nothing louder. */
+.cs-option--selected .case-figure__frame {
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 3px var(--cs-accent);
+}
+
+.cs-option__text {
+  max-width: 34em;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.cs-decision {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: fit-content;
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.cs-decision::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--cs-accent);
+}
+
+.cs-final .case-figure__caption strong {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.cs-option__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.cs-roles {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-roles__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-roles dt {
+  font-weight: var(--weight-semibold);
+}
+
+.cs-roles dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .cs-roles__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-6);
+  }
+}
+
+/* ——— Featured: two direct routes ——— */
+/* A quiet full-width tint marks this as the key section. */
+.cs-section--feature {
+  position: relative;
+  margin-top: var(--cs-gap);
+  padding-bottom: var(--cs-gap);
+}
+
+.cs-section--feature::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--cs-feature-bg);
+}
+
+.cs-section--feature .cs-routes {
+  display: grid;
+  gap: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.cs-section--feature .case-figure--surface .case-figure__frame,
+.cs-section--feature .case-figure__placeholder {
+  background: var(--color-bg);
+}
+
+.cs-route {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-text);
+}
+
+.cs-route__head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-route__pair {
+  display: grid;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.cs-route__arrow {
+  justify-self: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--cs-accent);
+  transform: rotate(90deg);
+}
+
+@media (min-width: 48rem) {
+  .cs-route__pair {
+    grid-template-columns: minmax(0, var(--pair-a, 1fr)) auto minmax(0, var(--pair-b, 1fr));
+    gap: var(--space-5);
+  }
+
+  .cs-route__arrow {
+    align-self: center;
+    margin-top: -2rem; /* line up with the images, not their captions */
+    transform: none;
+  }
+}
+
+/* ——— Feedback ——— */
+.cs-pair {
+  display: grid;
+  gap: var(--space-7) var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .cs-pair {
+    grid-template-columns: minmax(0, var(--pair-a, 1fr)) minmax(0, var(--pair-b, 1fr));
+  }
+}
+
+.cs-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-checks li {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+@media (min-width: 64rem) {
+  /* Align with the headline column (3 / 12 + gap). */
+  .cs-checks,
+  .cs-statement {
+    margin-left: calc((100% - var(--space-6)) * 0.25 + var(--space-6));
+  }
+}
+
+.cs-aside {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--cs-prose);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-left: 2px solid var(--color-text);
+  background: var(--cs-surface);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--cs-body);
+}
+
+.cs-aside .cs-h4 {
+  color: var(--color-text);
+}
+
+.cs-note--status {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.cs-note--status::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  transform: translateY(-0.1em);
+}
+
+/* ——— Device patterns ——— */
+.cs-shared {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-shared__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--color-line);
+  list-style: none;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 64rem) {
+  .cs-panels {
+    grid-template-columns: var(--cols, repeat(3, minmax(0, 1fr)));
+  }
+}
+
+.cs-panels__label {
+  margin-top: var(--space-3);
+}
+
+.cs-panels__text {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ——— Outcome ——— */
+.cs-summary .cs-h4 {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.025em;
+}
+
+.cs-end {
+  padding-top: var(--cs-gap);
+}
+
+.cs-wide {
+  width: 100%;
+}
+
+/* ——— 5 · Issue count & severity ——— */
+/* Before (small) → After (large, annotated). Stacks on phones. */
+.cs-beforeafter {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.cs-beforeafter__before,
+.cs-beforeafter__after {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cs-beforeafter__arrow {
+  justify-self: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  transform: rotate(90deg);
+}
+
+@media (min-width: 64rem) {
+  .cs-beforeafter {
+    grid-template-columns: minmax(0, 4fr) auto minmax(0, 7fr);
+    gap: var(--space-6);
+  }
+
+  /* Sit beside the screenshots, not halfway down the annotation list. */
+  .cs-beforeafter__arrow {
+    align-self: start;
+    margin-top: clamp(9rem, 4rem + 6vw, 12rem);
+    transform: none;
+  }
+}
+
+/* Annotated screenshot: pins are positioned on the image itself. */
+.cs-annot__frame {
+  padding: clamp(0.75rem, 0.4rem + 1.6vw, 2.5rem);
+}
+
+.cs-annot__canvas {
+  position: relative;
+  width: 100%;
+}
+
+.cs-annot__img {
+  width: 100%;
+  height: 100%;
+}
+
+.cs-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--cs-accent);
+  color: #ffffff;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transform: translate(-50%, -50%);
+}
+
+.cs-marker--accent {
+  background: var(--cs-accent);
+}
+
+.cs-annotations--pins {
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.cs-annotations--pins strong {
+  font-weight: var(--weight-semibold);
+}
+
+/* Supporting block under a section: smaller, attached by a hairline. */
+.cs-sub {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-sub__head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 64rem) {
+  .cs-sub__head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-6);
+  }
+}
+
+.cs-option__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.cs-option__label--selected {
+  font-weight: var(--weight-semibold);
+  color: var(--cs-accent);
+}
+
+/* Explorations are secondary: kept smaller than the final screens. */
+@media (min-width: 64rem) {
+  .cs-alternatives--small {
+    max-width: 52rem;
+  }
+}
+
+/* ——— 7 · Device states ——— */
+.cs-states {
+  margin: 0;
+}
+
+.cs-states__groups {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.cs-states__group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-states__group-text {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.cs-states__cards {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-states__name {
+  margin-top: var(--space-3);
+  font-weight: var(--weight-semibold);
+}
+
+.cs-states__how {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .cs-states__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .cs-states__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* Detail screen + the diagnostic-limits note beside it. */
+.cs-detail {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .cs-detail {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+
+/* ——— 8 · Routes ——— */
+.cs-route__note {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  color: var(--cs-accent);
+}
+
+/* ——— 9 · Feedback ——— */
+@media (min-width: 64rem) {
+  .cs-note--aligned {
+    margin-left: calc((100% - var(--space-6)) * 0.25 + var(--space-6));
+  }
+}
+
+/* ——— 10 · Device standards ——— */
+.cs-group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-icons {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-icons__text {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 64rem) {
+  .cs-icons {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+  }
+}
+
+/* ——— JOI (restructured) ——— */
+/* Hero: one lead paragraph beside the metadata */
+.cs-hero__lead {
+  margin-top: 0;
+  max-width: 30em;
+  color: var(--color-text);
+}
+
+/* Why operators: heard → saw → agreed, beside one CES photo */
+.cs-why {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.cs-why__steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-why__steps li {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--cs-body);
+}
+
+.cs-why__steps li:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* The agreed direction reads as the conclusion */
+.cs-why__steps li:last-child p:last-child {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+@media (min-width: 64rem) {
+  .cs-why {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+  }
+}
+
+/* Supporting image: narrower than the before/after it supports */
+@media (min-width: 64rem) {
+  .cs-supporting {
+    width: 75%;
+    margin-left: auto;
+  }
+}
+
+/* Decision memo: a short note right under the before/after */
+.cs-memo {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--cs-prose);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-left: 2px solid var(--cs-accent);
+  background: var(--color-bg);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--cs-body);
+}
+
+.cs-memo .cs-h3 {
+  color: var(--color-text);
+}
+
+@media (min-width: 64rem) {
+  .cs-memo {
+    margin-left: calc((100% - var(--space-6)) * 0.25 + var(--space-6));
+  }
+}
+
+/* Prototypes: the operator's question above, one-line result below */
+.cs-qvideos {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-text);
+}
+
+.cs-qvideo {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cs-qvideo__question {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.cs-qvideo .case-figure__caption {
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+/* Device states: three numbered stages */
+.cs-stage {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-stage__text {
+  max-width: var(--cs-prose);
+  line-height: 1.65;
+  color: var(--cs-body);
+}
+
+.cs-applied {
+  margin-top: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+@media (min-width: 64rem) {
+  .cs-icons-figure {
+    width: 58%;
+  }
+}
+
+/* Outcome: the follow-up question */
+.cs-question {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--cs-prose);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--cs-accent);
+}
+
+.cs-question__text {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 64rem) {
+  .cs-question {
+    margin-left: calc((100% - var(--space-6)) * 0.25 + var(--space-6));
+  }
+}

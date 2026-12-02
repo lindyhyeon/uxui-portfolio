@@ -1,0 +1,105 @@
+.about {
+  padding-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
+
+.about__intro {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+/* Body copy: regular weight and roomy leading, so the bold phrases carry the emphasis. Left-aligned so word spacing stays even. */
+.about__body {
+  display: grid;
+  gap: 0.9em;
+  max-width: 34em;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); /* 17 → 20px */
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.65;
+  letter-spacing: var(--tracking-text);
+}
+
+
+/* Body in the secondary color; only the bold phrases stay in the primary color. */
+.about__body p {
+  color: var(--color-text-muted);
+}
+
+.about__body strong {
+  font-weight: var(--weight-semibold); /* the emphasis against the regular body */
+  color: var(--color-text);
+}
+
+/* ——— Photo strip (full width, slow loop) ——— */
+.photo-strip {
+  --strip-h: clamp(11.25rem, 6rem + 14vw, 18.75rem); /* 180 → 300px */
+  --strip-gap: clamp(0.75rem, 0.5rem + 0.6vw, 1rem);
+  margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  overflow: hidden;
+}
+
+.photo-strip__track {
+  display: flex;
+  gap: var(--strip-gap);
+  width: max-content;
+  animation: photo-strip-loop 70s linear infinite;
+}
+
+.photo-strip:hover .photo-strip__track {
+  animation-play-state: paused;
+}
+
+.photo-strip__item {
+  flex: none;
+  height: var(--strip-h);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-surface-strong);
+}
+
+.photo-strip__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-strip__placeholder {
+  height: 100%;
+  background: var(--color-surface-strong);
+}
+
+/* Shift by one set + one gap so the second copy lands where the first began. */
+@keyframes photo-strip-loop {
+  to {
+    transform: translateX(calc(-50% - var(--strip-gap) / 2));
+  }
+}
+
+/* Reduced motion: no loop — a static row the visitor can scroll themselves. */
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .photo-strip__track {
+    animation: none;
+    padding-inline: var(--gutter);
+  }
+
+  .photo-strip__item[data-duplicate],
+  .photo-strip__controls {
+    display: none;
+  }
+}
+
+/* Wide screens: a "\n" in the copy sets the line break (Korean copy); phones wrap naturally */
+@media (min-width: 48rem) {
+  .about__body p {
+    white-space: pre-line;
+  }
+
+  :lang(ko) .about__body {
+    max-width: 46em;
+  }
+}

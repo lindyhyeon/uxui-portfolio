@@ -1,0 +1,218 @@
+.case-studies {
+  padding-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.case-studies__title {
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+/* One project per row: the square mockup (same size as before), its text beside it. */
+.case-studies__grid {
+  display: grid;
+}
+
+/* A hairline between projects */
+.case-studies__grid > li + li {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  color: var(--color-text);
+  text-decoration: none;
+  outline-offset: 6px;
+}
+
+@media (min-width: 48rem) {
+  .tile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    align-items: center;
+  }
+}
+
+/* The square mockup tile */
+.tile__frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  /* keeps the rounded corners clipped in Safari while the mockup scales */
+  isolation: isolate;
+}
+
+.tile__media {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  background: var(--color-media) var(--media-gradient);
+}
+
+.tile__img {
+  width: 100%;
+  height: 100%;
+  transition: transform 700ms var(--ease);
+}
+
+/* Phone recording: the phone's own outline, corners clipped to its rounded frame */
+.tile__video {
+  --pad: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  position: absolute;
+  top: var(--pad);
+  left: 50%;
+  height: calc(100% - 2 * var(--pad));
+  width: auto;
+  aspect-ratio: 399 / 836;
+  translate: -50% 0;
+  border-radius: 14.5% / 6.9%;
+  object-fit: cover;
+  background: transparent;
+  transition: transform 700ms var(--ease);
+}
+
+.tile:hover .tile__video,
+.tile:focus-visible .tile__video {
+  transform: scale(1.04);
+}
+
+/* Mockup zooms in slightly on hover / focus. */
+.tile:hover .tile__img,
+.tile:focus-visible .tile__img {
+  transform: scale(1.04);
+}
+
+/* Text beside the tile, centred on it vertically */
+.tile__caption {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .tile__caption {
+    padding-inline: clamp(1.5rem, 0.5rem + 3vw, 4rem) var(--space-4);
+  }
+}
+
+.tile__category {
+  padding: 0.3125rem 0.75rem;
+  border: 1px solid rgb(31 31 29 / 0.3);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.tile__title {
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem); /* 24 → 40px: fits longer titles */
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+
+:lang(ko) .tile__title {
+  word-break: keep-all;
+}
+
+/* One-line summary under the title: a touch smaller and lighter than case-study body text */
+.tile__desc {
+  max-width: 34rem;
+  text-wrap: pretty;
+  margin-top: var(--space-2);
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem); /* 15 → 17px */
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+}
+
+:lang(ko) .tile__desc {
+  word-break: keep-all;
+}
+
+/* "View case study →": a text button; the arrow nudges on hover */
+.tile__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-5);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.tile__arrow {
+  display: inline-block;
+  transition: transform 400ms var(--ease);
+}
+
+.tile:hover .tile__arrow,
+.tile:focus-visible .tile__arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile__arrow,
+  .tile:hover .tile__arrow,
+  .tile:hover .tile__img,
+  .tile:focus-visible .tile__img,
+  .tile:hover .tile__video,
+  .tile:focus-visible .tile__video {
+    transform: none;
+  }
+}
+
+.tile__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+}
+
+/*
+ * Calendar cover: the full calendar, with close-ups of three session cards
+ * stacked over its right edge.
+ */
+.tile__media--closeups {
+  display: block;
+  padding: 0;
+}
+
+.tile__media--closeups .tile__img {
+  position: absolute;
+  top: 12%;
+  left: 5%;
+  width: 72%;
+  height: auto;
+}
+
+.tile__closeups {
+  position: absolute;
+  right: 5%;
+  bottom: 9%;
+  display: grid;
+  gap: 4%;
+  width: 26%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile__closeups .image-crop {
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #d6e2f2;
+}
+
+/* A "\n" in a project title sets where it breaks */
+.tile__title {
+  white-space: pre-line;
+}

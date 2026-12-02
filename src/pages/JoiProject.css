@@ -1,0 +1,2797 @@
+/*
+ * JOI PROJECT — long-form case study layout.
+ * Numbered sections in a narrow reading column, a sticky contents list beside it,
+ * accent labels and rules. Accent: the existing JOI blue.
+ */
+.jp {
+  --jp-accent: #3d5bd9; /* JOI blue — 5.7:1 on white */
+  --jp-accent-soft: #eef1fd;
+  --jp-tint: #f3f6fd; /* faint blue for image boxes and cards */
+  --jp-card: #f5f7fa;
+  --jp-ink: #17212b;
+  --jp-muted: #4f5966;
+  --jp-rule: #e3e7ec;
+  --jp-col: 52.5rem; /* reading column, 840px */
+  --jp-toc: 13.5rem;
+  color: var(--jp-ink);
+}
+
+.jp-wrap {
+  width: min(100% - 2 * var(--gutter), 75rem);
+  margin-inline: auto;
+}
+
+/* ——— Hero ——— */
+.jp-hero {
+  padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.jp-back {
+  display: inline-flex;
+  gap: 0.375rem;
+  font-size: var(--text-sm);
+  color: var(--jp-muted);
+  text-decoration: none;
+}
+
+.jp-back:hover,
+.jp-back:focus-visible {
+  color: var(--jp-ink);
+}
+
+.jp-eyebrow {
+  display: block;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jp-accent);
+}
+
+.jp-h1 {
+  max-width: 17ch;
+  margin-top: var(--space-4);
+  font-size: clamp(2.25rem, 1.3rem + 3.3vw, 3.75rem); /* 36 → 60px */
+  font-weight: var(--weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+:lang(ko) .jp-h1 {
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+
+.jp-accent {
+  color: var(--jp-accent);
+}
+
+/* Wide screens: lead on one line, the accent phrase on the next */
+@media (min-width: 64rem) {
+  .jp-h1 {
+    max-width: none;
+  }
+
+  .jp-h1 .jp-accent {
+    display: block;
+  }
+}
+
+.jp-meta {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-meta dt {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jp-muted);
+}
+
+.jp-meta dd {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+@media (min-width: 48rem) {
+  .jp-meta {
+    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+  }
+}
+
+.jp-fig.jp-hero__figure {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.jp-hero__figure .case-figure__frame {
+  padding: clamp(1.25rem, 0.5rem + 4vw, 4.5rem);
+  border: 1px solid #dfe6f5;
+  border-radius: 12px;
+  background: var(--jp-tint);
+}
+
+/* ——— Body: contents + reading column ——— */
+.jp-body {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+@media (min-width: 64rem) {
+  .jp-body {
+    grid-template-columns: var(--jp-toc) minmax(0, var(--jp-col));
+    justify-content: space-between;
+    gap: var(--space-7);
+  }
+}
+
+/* Contents */
+.jp-toc__label {
+  margin-bottom: var(--space-3);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jp-muted);
+}
+
+.jp-toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-toc a {
+  display: inline-flex;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--jp-muted);
+  text-decoration: none;
+}
+
+.jp-toc__num {
+  display: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+.jp-toc a[aria-current] {
+  color: var(--jp-accent);
+}
+
+.jp-toc a:hover,
+.jp-toc a:focus-visible {
+  color: var(--jp-ink);
+}
+
+@media (max-width: 63.99rem) {
+  .jp-toc {
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--jp-rule);
+  }
+}
+
+@media (min-width: 64rem) {
+  .jp-toc {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+    align-self: start;
+  }
+
+  .jp-toc ol {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .jp-toc a {
+    display: flex;
+    gap: var(--space-3);
+    padding: 0.4375rem var(--space-3);
+    border-left: 2px solid transparent;
+  }
+
+  .jp-toc__num {
+    display: inline;
+  }
+
+  .jp-toc a[aria-current] {
+    border-left-color: var(--jp-accent);
+    background: var(--jp-accent-soft);
+  }
+
+  .jp-toc a[aria-current] .jp-toc__num {
+    color: var(--jp-accent);
+  }
+}
+
+/* ——— Sections ——— */
+.jp-main {
+  min-width: 0;
+}
+
+.jp-section {
+  --jp-pad: clamp(3rem, 2rem + 3vw, 4.5rem);
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--jp-pad);
+  border-top: 1px solid var(--jp-rule);
+  /* Land with the section label level with the top of the sticky contents */
+  scroll-margin-top: calc(var(--space-6) - var(--jp-pad)); /* html already pads by the header */
+}
+
+.jp-section:first-child {
+  scroll-margin-top: var(--space-6);
+}
+
+.jp-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.jp-label {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jp-accent);
+}
+
+.jp-h2 {
+  max-width: 22ch;
+  margin-top: calc(var(--space-2) * -1);
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.7rem); /* 28 → 43px */
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+:lang(ko) .jp-h2 {
+  max-width: 24ch;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+
+.jp-h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+:lang(ko) .jp-h3 {
+  word-break: keep-all;
+}
+
+.jp-prose {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.jp-prose p {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16 → 18px */
+  line-height: 1.7;
+  color: var(--jp-muted);
+}
+
+.jp-prose strong,
+.jp-decision strong {
+  font-weight: var(--weight-semibold);
+  color: var(--jp-ink);
+}
+
+.jp-code {
+  padding: 0.0625rem 0.375rem;
+  border-radius: 4px;
+  background: var(--jp-card);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  color: var(--jp-ink);
+}
+
+/* A solution inside 04 */
+.jp-sub {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.jp-sub + .jp-sub {
+  margin-top: var(--space-6);
+  padding-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  border-top: 1px dashed var(--jp-rule);
+}
+
+/* Quotes */
+.jp-quote {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-1) var(--space-5);
+  border-left: 3px solid var(--jp-accent);
+}
+
+.jp-quote p {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+
+.jp-quote footer {
+  font-size: var(--text-sm);
+  color: var(--jp-muted);
+}
+
+.jp-quote--small p {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.jp-quote--large p {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+
+/* Figures */
+.jp-fig {
+  margin: 0;
+}
+
+.jp-fig .case-figure__frame {
+  border: 1px solid var(--jp-rule);
+  border-radius: 10px;
+  background: var(--jp-card);
+}
+
+.jp-fig .case-figure__caption,
+.jp-caption {
+  font-size: var(--text-sm);
+  color: var(--jp-muted);
+}
+
+.jp-caption {
+  margin-top: calc(var(--space-3) * -1);
+}
+
+/* Subtitle above an image or a group of images */
+.jp-figtitle {
+  margin-bottom: calc(var(--space-2) * -1);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--jp-ink);
+}
+
+:lang(ko) .jp-figtitle {
+  word-break: keep-all;
+}
+
+.jp-figtitle--accent {
+  color: var(--jp-accent);
+}
+
+/* One line under a subtitle, before its image */
+.jp-figdesc {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--jp-muted);
+}
+
+:lang(ko) .jp-figdesc {
+  word-break: keep-all;
+}
+
+/* The troubleshooting guide: one composed screen, kept narrower than the column */
+.jp-fig--guide {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+/* CES photos: two side by side, smaller than full-width screens */
+.jp-photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.jp-photos .case-figure__frame {
+  padding: 0;
+  overflow: hidden;
+}
+
+.jp-photos .case-figure__img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+
+.jp-pair {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 40rem) {
+  .jp-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jp-pair--route {
+    grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* Small status cards stay side by side on phones too */
+.jp-pair--cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jp-pair--compare > div {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.jp-route__arrow {
+  justify-self: center;
+  font-size: 1.25rem;
+  color: var(--jp-accent);
+  transform: rotate(90deg);
+}
+
+@media (min-width: 40rem) {
+  .jp-route__arrow {
+    transform: none;
+  }
+}
+
+.jp-triple {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .jp-triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.jp-tag {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jp-muted);
+}
+
+.jp-tag--accent {
+  color: var(--jp-accent);
+}
+
+/* Tables */
+.jp-table-wrap {
+  overflow-x: auto;
+}
+
+.jp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.jp-table th,
+.jp-table td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: 1px solid var(--jp-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.jp-table thead th {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jp-muted);
+  border-bottom-color: var(--jp-ink);
+}
+
+.jp-table tbody th {
+  font-weight: var(--weight-semibold);
+}
+
+.jp-table td {
+  color: var(--jp-muted);
+}
+
+.jp-table__direction {
+  font-weight: var(--weight-medium);
+  color: var(--jp-accent) !important;
+}
+
+/* Phones: the three-column flow table becomes stacked rows */
+@media (max-width: 39.99rem) {
+  .jp-table--flow thead {
+    display: none;
+  }
+
+  .jp-table--flow tr {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--jp-rule);
+  }
+
+  .jp-table--flow th,
+  .jp-table--flow td {
+    padding: 0;
+    border: 0;
+  }
+
+  .jp-table--flow td::before {
+    content: attr(data-label) " · ";
+    color: var(--color-text-subtle);
+    font-weight: var(--weight-regular);
+  }
+}
+
+/* Callouts */
+.jp-note {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--jp-rule);
+  border-radius: 10px;
+  background: var(--jp-card);
+}
+
+.jp-note__label,
+.jp-decision__label {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jp-accent);
+}
+
+.jp-decision {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--jp-accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--jp-tint);
+}
+
+/* Supporting notes read at caption size */
+.jp-note p,
+.jp-decision p,
+.jp-steps-list {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--jp-muted);
+}
+
+.jp-note .jp-note__label,
+.jp-decision .jp-decision__label {
+  font-size: var(--fs-label);
+  color: var(--jp-accent);
+}
+
+.jp-decision .jp-decision__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+  color: var(--jp-ink);
+}
+
+.jp-steps-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.jp-steps-list li::marker {
+  color: var(--jp-accent);
+  font-weight: var(--weight-semibold);
+}
+
+/* Videos */
+.jp-videos {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.jp-video {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Two fewer steps */
+.jp-shortcut {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--jp-rule);
+  border-radius: 10px;
+  background: var(--jp-card);
+}
+
+.jp-shortcut__title {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+}
+
+.jp-shortcut dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.jp-shortcut__row {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.jp-shortcut__row dt {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jp-muted);
+}
+
+.jp-shortcut__row.is-after dt {
+  color: var(--jp-accent);
+}
+
+.jp-shortcut__row dd {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .jp-shortcut__row {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.jp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-chips li {
+  position: relative;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--jp-rule);
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: var(--text-sm);
+  color: var(--jp-muted);
+}
+
+.jp-chips li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -1.15rem;
+  color: var(--color-text-subtle);
+}
+
+.is-after .jp-chips li {
+  border-color: #c9d3f5;
+  color: var(--jp-accent);
+  font-weight: var(--weight-medium);
+}
+
+/* Process: analyze → define → standardize */
+.jp-process {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-process li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-top: 2px solid var(--jp-accent);
+  background: var(--jp-card);
+  border-radius: 0 0 8px 8px;
+}
+
+.jp-process__label {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jp-accent);
+}
+
+.jp-process li p:last-child {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--jp-ink);
+}
+
+@media (min-width: 40rem) {
+  .jp-process {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Outcome: two results */
+.jp-results {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  border: 1px solid var(--jp-rule);
+  border-radius: 12px;
+  background: var(--jp-card);
+}
+
+.jp-result {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.jp-result__figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--jp-accent);
+}
+
+.jp-result__figure span {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+}
+
+.jp-result__lead {
+  margin-top: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
+.jp-result__text {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--jp-muted);
+}
+
+@media (min-width: 40rem) {
+  .jp-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+
+  .jp-result + .jp-result {
+    padding-left: var(--space-7);
+    border-left: 1px solid var(--jp-rule);
+  }
+}
+
+/* Next case study */
+.jp-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-2) var(--space-5);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+  border-block: 1px solid var(--jp-rule);
+  color: var(--jp-ink);
+  text-decoration: none;
+}
+
+.jp-next .jp-eyebrow {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.jp-next__title {
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.035em;
+}
+
+.jp-next__arrow {
+  font-size: 1.75rem;
+  color: var(--jp-accent);
+  transition: transform 300ms var(--ease);
+}
+
+.jp-next:hover .jp-next__arrow,
+.jp-next:focus-visible .jp-next__arrow {
+  transform: translateX(0.375rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-next__arrow {
+    transition: none;
+  }
+}
+
+.jp-video .jp-figtitle {
+  margin-bottom: 0;
+}
+
+/* A wide row of small cards: less inner padding so the cards stay legible */
+.jp-fig--strip .case-figure__img {
+  padding: clamp(0.5rem, 0.25rem + 0.8vw, 1.25rem);
+}
+
+/* ——— 03 User Flow: workflow line → problem → solution ——— */
+.jp-journey {
+  --jp-solution: #4a5fc4;
+  --jp-bubble: #f1f4f9;
+  position: relative;
+  margin: var(--space-3) 0 0;
+}
+
+.jp-journey__line {
+  display: none;
+}
+
+.jp-journey__steps {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-journey__step {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.jp-journey__head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.jp-journey__num {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--jp-accent);
+}
+
+.jp-journey__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--jp-ink);
+}
+
+:lang(ko) .jp-journey__title,
+:lang(ko) .jp-journey__problem,
+:lang(ko) .jp-journey__solution {
+  word-break: keep-all;
+}
+
+/* Dot on the workflow line */
+.jp-journey__dot {
+  position: relative;
+  z-index: 1;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: var(--space-4) 0 var(--space-5);
+  border: 3px solid #e2e7f0;
+  border-radius: 50%;
+  background: #9aa4b5;
+}
+
+/* Problem: a speech bubble pointing up at the step */
+.jp-journey__problem {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
+  border-radius: 16px;
+  background: var(--jp-bubble);
+}
+
+.jp-journey__problem::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 3px;
+  background: var(--jp-bubble);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.jp-journey__problem-title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  color: var(--jp-ink);
+}
+
+.jp-journey__problem-title svg {
+  flex: none;
+}
+
+.jp-journey__problem-detail {
+  position: relative;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--jp-muted);
+}
+
+/* Dotted arrow down to the solution */
+.jp-journey__down {
+  position: relative;
+  width: 0;
+  height: 2.75rem;
+  border-left: 1px dashed #8aa0e6;
+}
+
+.jp-journey__down::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: -4px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid #8aa0e6;
+  border-bottom: 1px solid #8aa0e6;
+  transform: rotate(45deg);
+}
+
+/* Solution: filled blue card */
+.jp-journey__solution {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-6) var(--space-4);
+  border-radius: 16px;
+  background: var(--jp-solution);
+  color: #ffffff;
+}
+
+.jp-journey__solution span {
+  font-size: var(--text-sm);
+  opacity: 0.92;
+}
+
+.jp-journey__solution strong {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* Wide: three columns on one workflow line */
+@media (min-width: 48rem) {
+  .jp-journey__line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    height: 0;
+  }
+
+  /* The line runs at the height of the dots */
+  .jp-journey__line::before {
+    content: "";
+    position: absolute;
+    top: var(--jp-line-y, 5.4rem);
+    left: 0;
+    right: 0;
+    border-top: 1px solid #d5dbe5;
+  }
+
+  .jp-journey__line::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--jp-line-y, 5.4rem) - 0.3rem);
+    right: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-top: 1px solid #c3cad6;
+    border-right: 1px solid #c3cad6;
+    transform: rotate(45deg);
+  }
+
+  .jp-journey__label {
+    position: absolute;
+    top: calc(var(--jp-line-y, 5.4rem) - 0.875rem);
+    left: 0;
+    z-index: 1;
+    padding: 0.125rem 0.625rem;
+    border-radius: 6px;
+    background: #eef1f6;
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: var(--jp-muted);
+  }
+
+  .jp-journey__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-left: 6.5rem;
+  }
+
+  :lang(ko) .jp-journey__steps {
+    padding-left: 5.5rem;
+  }
+
+  /* Same height for every step header so the dots line up (English titles can take two lines) */
+  .jp-journey {
+    --jp-head-h: 4.4rem;
+    --jp-line-y: calc(var(--jp-head-h) + var(--space-4) + 0.375rem);
+  }
+
+  .jp-journey__head {
+    height: var(--jp-head-h);
+    align-content: end;
+  }
+
+  .jp-journey__problem,
+  .jp-journey__solution {
+    height: 100%;
+  }
+
+  .jp-journey__step {
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+}
+
+/* ═══════════════ Linemate Guest App (same layout, Linemate blue) ═══════════════ */
+.jp--linemate {
+  --jp-accent: #3d5bd9; /* one point blue for every project */
+  --jp-accent-soft: #eef1fd;
+  --jp-tint: #f3f6fd;
+}
+
+/* Mobile screens: on a soft grey panel with generous room around them, no frame lines */
+.jp--linemate {
+  --jp-phone-panel: #f1f2f4;
+}
+
+/* Hero: just the two screens, side by side */
+.jp-hero__phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 17rem));
+  justify-content: center;
+  gap: clamp(1rem, 0.5rem + 2vw, 3rem);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  padding: clamp(2.5rem, 1.5rem + 5vw, 6.5rem) var(--space-5);
+  border-radius: 20px;
+  background: var(--jp-phone-panel);
+}
+
+.jp-hero__phones img {
+  width: 100%;
+}
+
+/* A section that opens with a paragraph instead of a headline */
+.jp-prose--lead p {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.6;
+  color: var(--jp-ink);
+}
+
+:lang(ko) .jp-prose--lead p {
+  word-break: keep-all;
+}
+
+/* A finished graphic: no frame of its own */
+.jp-fig--bare .case-figure__frame {
+  border: 0;
+  background: transparent;
+}
+
+.jp-fig--bare .case-figure__img {
+  padding: 0;
+}
+
+/* Bulleted constraints in a note */
+.jp-bullets {
+  display: grid;
+  list-style: disc;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.125rem;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--jp-muted);
+}
+
+.jp-bullets li::marker {
+  color: var(--jp-accent);
+}
+
+/* Phone screens: side by side, phone-sized */
+.jp-pair--phones {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.jp-pair--phones > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.jp-fig--phone .case-figure__frame {
+  display: flex;
+  justify-content: center;
+  aspect-ratio: auto !important; /* size from the padded screen, not the screen alone */
+  padding: clamp(2rem, 1.25rem + 3.5vw, 4.5rem) clamp(1rem, 0.5rem + 3vw, 3.5rem);
+  border: 0;
+  border-radius: 20px;
+  background: var(--jp-phone-panel, #f1f2f4);
+}
+
+.jp-fig--phone .case-figure__img {
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  padding: 0;
+}
+
+/* A grey screen on the grey panel: a hairline that follows the screen's own rounded corners */
+.jp-fig--outlined .case-figure__img {
+  border: 1px solid #d3d8df;
+  border-radius: 6.4% / 3%; /* 24px corners on a 375 × 800 screen */
+}
+
+.jp-fig--single {
+  max-width: 26rem;
+}
+
+.jp-fig--card {
+  max-width: 30rem;
+}
+
+@media (max-width: 39.99rem) {
+  .jp-pair--phones .jp-figtitle {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Login comparison: a light and a dark panel, a tag at the top left,
+   the screen anchored to the top and cropped by the panel's lower edge */
+.jp-logins {
+  display: grid;
+  gap: var(--space-6) var(--space-4);
+}
+
+.jp-login {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.jp-login__panel {
+  position: relative;
+  aspect-ratio: 820 / 578;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.jp-login--light .jp-login__panel {
+  background: #e8ebf3;
+}
+
+.jp-login--dark .jp-login__panel {
+  background: var(--color-card-dark);
+}
+
+.jp-login__tag {
+  position: absolute;
+  top: 7%;
+  left: 4%;
+  z-index: 1;
+  padding: 0.3em 0.9em;
+  border-radius: 6px;
+  background: var(--color-card-dark);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: #ffffff;
+}
+
+.jp-login--dark .jp-login__tag {
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* Same placement at every width, so the social login buttons always show */
+.jp-login__screen {
+  position: absolute;
+  top: 3.5%;
+  left: 29.5%;
+  width: 41%;
+  max-width: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.jp-login__caption {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--jp-ink);
+}
+
+:lang(ko) .jp-login__caption {
+  word-break: keep-all;
+}
+
+@media (min-width: 40rem) {
+  .jp-logins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* Sign-up comparison: screens enlarged so the verification fields fill the panel */
+.jp-logins--zoom .jp-login__screen {
+  left: 31%;
+  width: 55%;
+}
+
+/* A single showcase: the screen centred on a dark panel, cropped at the bottom */
+.jp-showcase {
+  position: relative;
+  aspect-ratio: 820 / 431;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-card-dark);
+}
+
+.jp-showcase__screen {
+  position: absolute;
+  top: 15.3%;
+  left: 50%;
+  width: 45.7%;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 39.99rem) {
+  .jp-showcase {
+    aspect-ratio: 4 / 3;
+  }
+
+  .jp-showcase__screen {
+    top: 9%;
+    width: 64%;
+  }
+}
+
+/* Result UI: a finished graphic with its own dark background */
+.jp-fig--output {
+  margin-top: var(--space-4);
+}
+
+.jp-fig--output .case-figure__frame {
+  border-radius: 14px;
+}
+
+/* ═══════════════ Centred layout with a horizontal section tab bar (all widths) ═══════════════ */
+.jp {
+  --jp-col: 60rem; /* one width for the hero visual, figures and text: 960px */
+  --jp-measure: 54rem; /* paragraphs stay at a readable line length */
+  --jp-tabs-h: 3.5rem;
+}
+
+/* Hero text sits on the same centred column as the body; the hero visual stays wide */
+.jp-hero > .jp-back,
+.jp-hero > .jp-eyebrow,
+.jp-hero > .jp-h1,
+.jp-hero > .jp-meta {
+  width: 100%;
+  max-width: var(--jp-col);
+  margin-inline: auto;
+}
+
+/* Main title and the line above it centred over the hero visual */
+.jp-hero > .jp-eyebrow,
+.jp-hero > .jp-h1 {
+  text-align: center;
+}
+
+/* Hero visual on the same width as the body */
+.jp .jp-wrap {
+  width: min(100% - 2 * var(--gutter), var(--jp-col));
+}
+
+/* Project info: smaller, each value on one line on wide screens */
+.jp-hero > .jp-meta dd {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 75rem) {
+  .jp-hero > .jp-meta {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: var(--space-6);
+  }
+
+  .jp-hero > .jp-meta dd {
+    white-space: nowrap;
+  }
+}
+
+.jp-hero > .jp-eyebrow {
+  margin-top: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+}
+
+.jp-hero > .jp-meta {
+  margin-top: clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
+}
+
+.jp-fig.jp-hero__figure,
+.jp-hero__phones {
+  margin-top: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+}
+
+/* Body: one centred column; the contents become a sticky tab bar above it */
+.jp-body,
+.jp-body {
+  display: block;
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+.jp-main {
+  max-width: var(--jp-col);
+  margin-inline: auto;
+}
+
+.jp-toc,
+.jp-toc {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-3));
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding: 0;
+  border: 0;
+}
+
+.jp-toc__label,
+.jp-toc__num {
+  display: none !important;
+}
+
+.jp-toc ol,
+.jp-toc ol {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  max-width: 100%;
+  margin: 0;
+  padding: 0.375rem;
+  overflow-x: auto;
+  border: 1px solid #e3e8f1;
+  border-radius: 999px;
+  background: #ffffff;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.jp-toc ol::-webkit-scrollbar {
+  display: none;
+}
+
+.jp-toc li {
+  flex: none;
+}
+
+.jp-toc a,
+.jp-toc a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem clamp(0.875rem, 0.6rem + 0.8vw, 1.375rem);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  color: var(--jp-ink);
+}
+
+.jp-toc a:hover,
+.jp-toc a:focus-visible {
+  color: var(--jp-accent);
+}
+
+.jp-toc a[aria-current],
+.jp-toc a[aria-current] {
+  border: 0;
+  background: var(--jp-accent-soft);
+  color: var(--jp-accent);
+}
+
+/* Roomier rhythm: more air between sections and blocks */
+.jp-section {
+  --jp-pad: clamp(4rem, 2.75rem + 4vw, 6.5rem);
+  gap: var(--space-6);
+  /* Land with the label just under the header and the tab bar */
+  scroll-margin-top: calc(var(--jp-tabs-h) + var(--space-6) - var(--jp-pad));
+}
+
+.jp-section:first-child {
+  scroll-margin-top: calc(var(--jp-tabs-h) + var(--space-6));
+}
+
+.jp-sub {
+  gap: var(--space-6);
+}
+
+.jp-sub + .jp-sub {
+  margin-top: var(--space-7);
+  padding-top: clamp(3rem, 2.25rem + 2.5vw, 4.5rem);
+}
+
+.jp-prose {
+  gap: var(--space-5);
+}
+
+/* Wide column: figures use the full 1200px, running text keeps a comfortable line length */
+.jp-prose,
+.jp-h3,
+.jp-problem {
+  max-width: none;
+}
+
+.jp-next {
+  max-width: var(--jp-col);
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/* Linemate: sign-up screens centred on their panels; more room above the screens */
+.jp-login__screen {
+  top: 11%;
+}
+
+.jp-logins--zoom .jp-login__screen {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ═══════════════ Round 2 ═══════════════ */
+
+/* Text rises into place on scroll (class added by useReveal, never with reduced motion) */
+.rv {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.8s var(--ease, ease),
+    transform 0.8s var(--ease, ease);
+}
+
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 03 User Flow: no line label, longer arrow, slightly smaller solution text */
+@media (min-width: 48rem) {
+  .jp-journey__steps,
+  :lang(ko) .jp-journey__steps {
+    padding-left: 0;
+  }
+}
+
+.jp-journey__down {
+  height: 4.5rem;
+  margin-block: var(--space-2);
+}
+
+.jp-journey__solution strong {
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
+}
+
+/* 04-02 Before → After */
+@media (min-width: 40rem) {
+  .jp-pair--compare {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+}
+
+.jp-compare__arrow {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  align-self: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--jp-rule);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--jp-accent);
+  transform: rotate(90deg);
+}
+
+@media (min-width: 40rem) {
+  .jp-compare__arrow {
+    margin-top: 1.5rem; /* the tag above each image */
+    transform: none;
+  }
+}
+
+.jp-marked {
+  position: relative;
+}
+
+.jp-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem);
+  height: clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem);
+  border-radius: 50%;
+  background: var(--jp-accent);
+  font-size: clamp(0.625rem, 0.58rem + 0.2vw, 0.75rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  color: #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.jp-marks {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mark;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--jp-muted);
+}
+
+.jp-marks li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  counter-increment: mark;
+}
+
+.jp-marks li::before {
+  content: counter(mark);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--jp-accent);
+  font-size: var(--fs-label);
+  font-weight: var(--weight-semibold);
+  color: #ffffff;
+  transform: translateY(0.2em);
+}
+
+.jp-marks strong {
+  font-weight: var(--weight-semibold);
+  color: var(--jp-ink);
+}
+
+/* 06 Process: Step label, a dot on a running line, a large name */
+.jp-process {
+  position: relative;
+  gap: var(--space-6);
+}
+
+.jp-process li {
+  position: relative;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.jp-process__label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.75rem;
+  font-weight: var(--weight-regular, 400);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--jp-accent);
+}
+
+.jp-process__dot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: var(--space-3) 0 var(--space-5);
+  border-radius: 50%;
+  background: var(--jp-accent);
+}
+
+/* The line: a faint track with a brighter pulse travelling along it */
+.jp-process li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.75rem * 1.6 + var(--space-3) + 0.375rem);
+  left: 0.375rem;
+  right: calc(-1 * var(--space-6));
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--jp-accent) 50%, transparent 100%) no-repeat,
+    color-mix(in srgb, var(--jp-accent) 22%, transparent);
+  background-size: 40% 100%, 100% 100%;
+  background-position: -60% 0, 0 0;
+  animation: jp-flow 3.6s linear infinite;
+}
+
+.jp-process li:last-child::before {
+  right: 0;
+}
+
+.jp-process li:nth-child(2)::before {
+  animation-delay: 1.2s;
+}
+
+.jp-process li:nth-child(3)::before {
+  animation-delay: 2.4s;
+}
+
+@keyframes jp-flow {
+  from {
+    background-position: -60% 0, 0 0;
+  }
+  to {
+    background-position: 160% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-process li::before {
+    animation: none;
+    background: color-mix(in srgb, var(--jp-accent) 35%, transparent);
+  }
+}
+
+.jp-process__name {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--jp-ink);
+}
+
+.jp-process li p.jp-process__text {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--jp-muted);
+}
+
+:lang(ko) .jp-process__text {
+  word-break: keep-all;
+}
+
+/* 06-2 Detail screens: type on the left, one large screen on the right, swapping */
+.jp-swap {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .jp-swap {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.jp-swap__copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.jp-swap__texts {
+  display: grid;
+}
+
+.jp-swap__text {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: var(--space-2);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  visibility: hidden;
+}
+
+.jp-swap__text.is-active {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.jp-swap__type {
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.375rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--jp-ink);
+}
+
+.jp-swap__device {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--jp-accent);
+}
+
+.jp-swap__desc {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--jp-muted);
+}
+
+:lang(ko) .jp-swap__desc {
+  word-break: keep-all;
+}
+
+.jp-swap__dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.jp-swap__dots button {
+  width: 1.75rem;
+  height: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #d9dee8;
+  cursor: pointer;
+  transition: background-color 0.3s ease, width 0.3s ease;
+}
+
+.jp-swap__dots button.is-active {
+  width: 2.75rem;
+  background: var(--jp-accent);
+}
+
+/* Larger hit area without changing the look */
+.jp-swap__dots button {
+  position: relative;
+}
+
+.jp-swap__dots button::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.25rem;
+}
+
+.jp-swap__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.08;
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border-radius: 16px;
+  background: var(--jp-card);
+}
+
+.jp-swap__img {
+  position: absolute;
+  inset: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  width: calc(100% - 2 * clamp(1.5rem, 1rem + 3vw, 3.5rem));
+  height: calc(100% - 2 * clamp(1.5rem, 1rem + 3vw, 3.5rem));
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.jp-swap__img.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-swap__text,
+  .jp-swap__img,
+  .rv {
+    transition: none;
+  }
+}
+
+/* 06-3 Icons: more room around a smaller set */
+.jp-fig--icons .case-figure__img {
+  padding: clamp(1.5rem, 0.75rem + 5vw, 5rem) clamp(2rem, 1rem + 7vw, 7rem);
+}
+
+/* LINEMATE: screen panels a little taller so more of each screen shows */
+.jp-login__panel {
+  aspect-ratio: 820 / 660;
+}
+
+.jp-login__screen {
+  top: 9.6%;
+}
+
+/* 04 inquiry: cropped like the booking list */
+.jp-showcase--inquiry .jp-showcase__screen {
+  top: 12%;
+}
+
+.jp-fig--overview {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 39.99rem) {
+  .jp-process li::before {
+    right: 0;
+  }
+
+  .jp-journey__down {
+    height: 3rem;
+  }
+}
+
+/* ═══════════════ Round 3 ═══════════════ */
+
+/* 03 Solutions cards: the dark grey used on the Linemate panels */
+.jp-journey {
+  --jp-solution: var(--color-card-dark);
+}
+
+/* 04-1 Offline and Error cards only, with room above and below */
+.jp-fig--issues .case-figure__img {
+  padding: 0;
+}
+
+/* 04-2 Numbers sit right beside the parts they label */
+.jp-mark {
+  width: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
+  height: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
+  font-size: clamp(0.5625rem, 0.53rem + 0.1vw, 0.625rem);
+}
+
+/* 04-3 Lead sentence close to its title */
+.jp-sub--tight > .jp-h3 + .jp-prose {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+/* 06 Each numbered figure group stands apart */
+.jp-group {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.jp-group,
+.jp-process + .jp-figtitle {
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.jp-process__label {
+  font-weight: var(--weight-semibold);
+}
+
+/* 04 Solutions: each solution gets a small label and a large title */
+.jp-sublabel {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jp-accent);
+}
+
+.jp-h3--big {
+  margin-top: calc(var(--space-3) * -1);
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* 06: more room between each figure title and its figure */
+.jp-group {
+  gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+/* Figure titles one step smaller, under the larger solution titles */
+.jp-figtitle {
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+}
+
+.jp-fighead {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.jp-fighead .jp-figtitle,
+.jp-fighead .jp-figdesc {
+  margin: 0;
+}
+
+.jp-fighead .jp-figdesc {
+  font-size: var(--text-sm);
+}
+
+/* More room between numbered figure groups */
+.jp-fig--issues + .jp-figtitle {
+  margin-top: clamp(1.5rem, 1rem + 1.6vw, 2.75rem);
+}
+
+.jp-videos {
+  row-gap: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+}
+
+.jp-group,
+.jp-process + .jp-figtitle {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+/* 06-1 Card components: one panel per control type, named in the page instead of the image */
+.jp-cardtypes {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .jp-cardtypes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jp-cardtypes li {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(1rem, 0.75rem + 1vw, 1.5rem) clamp(1rem, 0.6rem + 1.4vw, 1.75rem) clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+  border: 1px solid var(--jp-rule);
+  border-radius: 10px;
+  background: var(--jp-card);
+}
+
+.jp-cardtypes__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--jp-ink);
+}
+
+.jp-cardtypes img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 387 / 121;
+}
+
+/* ═══ 03 User Flow, refined: smaller type, outlined problem cards, thin connectors ═══ */
+.jp-journey__num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.jp-journey__title {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.jp-journey__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--jp-accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px #ffffff;
+}
+
+@media (min-width: 48rem) {
+  .jp-journey {
+    --jp-head-h: 3.6rem;
+  }
+
+  .jp-journey__line::before {
+    border-top-color: #e1e6ee;
+  }
+
+  .jp-journey__line::after {
+    border-color: #cfd6e2;
+  }
+}
+
+.jp-journey__problem {
+  gap: 0.375rem;
+  padding: var(--space-4) var(--space-4);
+  border: 1px solid #e6eaf1;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.jp-journey__problem::before {
+  top: -0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-top: 1px solid #e6eaf1;
+  border-left: 1px solid #e6eaf1;
+  border-radius: 2px 0 0 0;
+  background: #ffffff;
+}
+
+.jp-journey__problem-title {
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+}
+
+.jp-journey__problem-detail {
+  font-size: 0.8125rem;
+}
+
+/* Thin solid connector with a small arrowhead */
+.jp-journey__down {
+  height: 3.5rem;
+  margin-block: var(--space-2);
+  border-left: 1px solid #c9d1de;
+}
+
+.jp-journey__down::after {
+  bottom: 0;
+  left: -3.5px;
+  border-color: #c9d1de;
+}
+
+.jp-journey__solution {
+  gap: 0.375rem;
+  padding: var(--space-5) var(--space-4);
+  border-radius: 12px;
+}
+
+.jp-journey__solution span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.jp-journey__solution strong {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 47.99rem) {
+  .jp-journey__down {
+    height: 2.5rem;
+  }
+}
+
+.jp-journey__problem-title svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+/* Labels in the body font, not monospace */
+.jp-journey__num,
+.jp-journey__solution span,
+.jp-process__label {
+  font-family: inherit;
+  letter-spacing: 0.12em;
+}
+
+/* ═══ 04-1 Device card → pointer click → detail screen (2.6s, matches INTRO_MS) ═══ */
+.jp-demo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.jp-demo__card {
+  width: min(62%, 18rem);
+  height: auto;
+  animation: jp-demo-card 2.6s ease both;
+}
+
+.jp-demo__cursor {
+  position: absolute;
+  top: 51%;
+  left: 45%;
+  width: 26px;
+  height: 26px;
+  animation: jp-demo-cursor 2.6s ease both;
+}
+
+.jp-demo__cursor svg {
+  display: block;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+}
+
+/* Click ripple at the pointer tip */
+.jp-demo__cursor::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -11px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--jp-accent);
+  opacity: 0;
+  animation: jp-demo-ripple 2.6s ease both;
+}
+
+.jp-swap__img--after.is-active {
+  animation: jp-demo-detail 2.6s ease both;
+}
+
+@keyframes jp-demo-card {
+  0% { opacity: 0; transform: scale(0.96); }
+  12% { opacity: 1; transform: scale(1); }
+  52% { transform: scale(1); }
+  56% { transform: scale(0.97); }
+  61% { opacity: 1; transform: scale(1); }
+  76% { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+@keyframes jp-demo-cursor {
+  0%, 14% { opacity: 0; transform: translate(4.5rem, 4.5rem); }
+  22% { opacity: 1; transform: translate(4rem, 4rem); }
+  48% { opacity: 1; transform: translate(0, 0) scale(1); }
+  54% { transform: translate(0, 0) scale(0.84); }
+  60% { opacity: 1; transform: translate(0, 0) scale(1); }
+  74%, 100% { opacity: 0; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes jp-demo-ripple {
+  0%, 52% { opacity: 0; transform: scale(0.2); }
+  55% { opacity: 0.28; }
+  72%, 100% { opacity: 0; transform: scale(1.4); }
+}
+
+@keyframes jp-demo-detail {
+  0%, 66% { opacity: 0; transform: scale(0.98); }
+  84%, 100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-demo {
+    display: none;
+  }
+
+  .jp-swap__img--after.is-active {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Before / After tags with a short description */
+.jp-tag--desc {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular, 400);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+}
+
+.jp-tag--desc strong {
+  font-weight: var(--weight-semibold);
+}
+
+:lang(ko) .jp-tag--desc {
+  word-break: keep-all;
+}
+
+/* Tags can wrap to different heights; keep the two images level */
+.jp-pair--compare {
+  align-items: end;
+}
+
+:lang(ko) .jp-h2,
+:lang(ko) .jp-h3--big {
+  word-break: keep-all;
+}
+
+/* ═══ UX Strategy matrix: one table — item · problem · research · decision ═══ */
+.jp-matrix {
+  width: 100%;
+  border: 1px solid var(--jp-rule);
+  border-radius: 16px;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+  background: #ffffff;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  table-layout: fixed;
+}
+
+.jp-matrix th,
+.jp-matrix td {
+  padding: var(--space-5) var(--space-5);
+  text-align: left;
+  vertical-align: top;
+}
+
+.jp-matrix thead th {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--jp-rule);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.jp-matrix thead th:first-child {
+  width: 9.5rem;
+}
+
+.jp-matrix thead th:nth-child(3) {
+  width: 32%;
+}
+
+.jp-matrix tbody tr + tr > * {
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-matrix tbody th {
+  display: table-cell;
+}
+
+.jp-matrix__num {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--jp-accent);
+}
+
+.jp-matrix__item {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  color: var(--jp-ink);
+}
+
+.jp-matrix td {
+  color: var(--jp-muted);
+}
+
+/* The decision column: one soft band down the whole table */
+.jp-matrix .is-to {
+  background: var(--jp-accent-soft);
+}
+
+.jp-matrix thead .is-to {
+  color: var(--jp-accent);
+}
+
+.jp-matrix td.is-to {
+  font-weight: var(--weight-semibold);
+  color: var(--jp-ink);
+}
+
+:lang(ko) .jp-matrix {
+  word-break: keep-all;
+}
+
+/* Phones: each row stacks, still divided by lines rather than cards */
+@media (max-width: 47.99rem) {
+  .jp-matrix,
+  .jp-matrix tbody,
+  .jp-matrix tr,
+  .jp-matrix th,
+  .jp-matrix td {
+    display: block;
+    width: auto;
+  }
+
+  .jp-matrix thead {
+    display: none;
+  }
+
+  .jp-matrix tbody th,
+  .jp-matrix td {
+    padding: 0 var(--space-4) var(--space-3);
+  }
+
+  .jp-matrix tbody th {
+    padding-top: var(--space-5);
+  }
+
+  .jp-matrix tbody tr + tr > * {
+    border-top: 0;
+  }
+
+  .jp-matrix tbody tr + tr {
+    border-top: 1px solid var(--jp-rule);
+  }
+
+  .jp-matrix td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    font-size: var(--fs-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  .jp-matrix td.is-to {
+    margin: var(--space-1) var(--space-4) var(--space-5);
+    padding: 0 0 0 var(--space-3);
+    border-left: 2px solid var(--jp-accent);
+    background: none;
+  }
+
+  .jp-matrix td.is-to::before {
+    color: var(--jp-accent);
+  }
+
+  .jp-matrix__num,
+  .jp-matrix__item {
+    display: inline;
+  }
+
+  .jp-matrix__num {
+    margin-right: var(--space-2);
+  }
+}
+
+/* ═══ 02 Field Insights: one booth photo beside common needs + key target ═══ */
+.jp-insight {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.jp-insight__photo .jp-fig,
+.jp-insight__photo .case-figure__frame {
+  height: 100%;
+}
+
+.jp-insight__photo .case-figure__frame {
+  padding: 0;
+  overflow: hidden;
+}
+
+.jp-insight__photo .case-figure__img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+
+.jp-insight__side {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.jp-needs,
+.jp-target {
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: 14px;
+}
+
+.jp-needs {
+  background: var(--jp-card);
+}
+
+.jp-needs__label,
+.jp-target__label {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  color: var(--jp-muted);
+}
+
+.jp-needs ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-needs li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--jp-ink);
+}
+
+.jp-needs li svg {
+  flex: none;
+  color: var(--jp-accent);
+}
+
+.jp-target {
+  gap: var(--space-2);
+  background: #4a5ec1;
+  color: #ffffff;
+}
+
+.jp-target__label {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.jp-target__title {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.jp-target__text {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.85);
+}
+
+:lang(ko) .jp-insight__side {
+  word-break: keep-all;
+}
+
+.jp-insight > .jp-caption {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 40rem) {
+  .jp-insight {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .jp-insight > .jp-caption {
+    grid-column: 1 / -1;
+  }
+
+  /* The photo fills the height of the two boxes beside it */
+  .jp-insight__photo .case-figure__frame {
+    aspect-ratio: auto !important;
+  }
+
+  .jp-insight__side {
+    grid-template-rows: 1fr auto;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .jp-insight > .jp-caption {
+    order: 1;
+    margin-top: calc(-1 * var(--space-1));
+  }
+
+  .jp-insight__side {
+    order: 2;
+  }
+}
+
+/* Field Insights, calmer: wider photo (less crop), grey boxes, quiet checks */
+@media (min-width: 40rem) {
+  .jp-insight {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+.jp-needs {
+  border: 1px solid #e6e9ef;
+  background: var(--color-card);
+}
+
+.jp-needs ul {
+  gap: 0;
+}
+
+.jp-needs li {
+  gap: var(--space-3);
+  padding: 0.625rem 0;
+  font-size: var(--text-base);
+}
+
+.jp-needs li + li {
+  border-top: 1px solid #e6e9ef;
+}
+
+.jp-needs li svg {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+  background: #e8ebf0;
+  color: var(--color-text-subtle);
+}
+
+.jp-target {
+  background: var(--color-card-dark);
+}
+
+.jp-target__label {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.jp-target__title {
+  font-weight: var(--weight-semibold);
+}
+
+.jp-target__text {
+  color: rgb(255 255 255 / 0.82);
+}
+
+@media (min-width: 40rem) {
+  .jp-insight {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+
+  .jp-needs,
+  .jp-target {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .jp-needs {
+    gap: var(--space-1);
+  }
+
+  .jp-needs li {
+    padding: 0.5rem 0;
+    font-size: var(--text-sm);
+  }
+}
+
+/* Field Insights: both boxes share the same inner padding; content sits from the top */
+.jp-needs,
+.jp-target {
+  align-content: start;
+  padding: var(--space-5) var(--space-5);
+}
+
+.jp-needs {
+  gap: var(--space-2);
+}
+
+.jp-needs li {
+  padding: 0.5rem 0;
+  font-size: var(--text-sm);
+}
+
+.jp-needs li:last-child {
+  padding-bottom: 0;
+}
+
+.jp-target {
+  gap: var(--space-2);
+}
+
+.jp-target__title {
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+}
+
+@media (min-width: 40rem) {
+  .jp-needs,
+  .jp-target {
+    padding: var(--space-5) var(--space-5);
+  }
+
+  .jp-insight__side {
+    grid-template-rows: auto auto;
+    align-content: space-between;
+  }
+}
+
+@media (min-width: 40rem) {
+  .jp-needs,
+  .jp-target {
+    padding: 1.75rem var(--space-5);
+  }
+
+  .jp-insight__side {
+    align-content: start;
+  }
+}
+
+/* Two-column research matrix: item · what I wanted to know · what I found */
+.jp-matrix--two thead th:nth-child(2) {
+  width: 38%;
+}
+
+.jp-matrix--two thead th:nth-child(3) {
+  width: auto;
+}
+
+.jp-matrix--two td:not(.is-to) {
+  font-weight: var(--weight-medium);
+  color: var(--jp-ink);
+}
+
+.jp-matrix--two td.is-to {
+  font-weight: var(--weight-regular, 400);
+  color: var(--jp-ink);
+}
+
+/* Solution sub-sections: the problem each one answers, right under the title */
+.jp-problem {
+  margin-top: calc(var(--space-3) - var(--space-6));
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--jp-muted);
+}
+
+.jp-problem span {
+  font-weight: var(--weight-semibold);
+  color: var(--jp-accent);
+}
+
+:lang(ko) .jp-problem {
+  word-break: keep-all;
+}
+
+/* Field Insights: the photo takes the height of the two boxes (no taller), the boxes read larger */
+@media (min-width: 40rem) {
+  .jp-insight {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .jp-insight__photo {
+    position: relative;
+    min-height: 18rem;
+  }
+
+  .jp-insight__photo > .jp-fig {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .jp-insight__photo .case-figure__img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.jp-insight__side .jp-needs,
+.jp-insight__side .jp-target {
+  padding: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+}
+
+.jp-insight__side .jp-needs__label,
+.jp-insight__side .jp-target__label {
+  font-size: 0.875rem;
+}
+
+.jp-insight__side .jp-needs li {
+  font-size: 1.0625rem;
+}
+
+.jp-insight__side .jp-target__title {
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+}
+
+.jp-insight__side .jp-target__text {
+  font-size: var(--text-base);
+}
+
+/* Section titles use the full column too; balance keeps the two lines even */
+.jp-section > .jp-h2 {
+  max-width: none;
+}
+
+/* A "\n" in the hero title sets where it breaks */
+.jp-h1 {
+  white-space: pre-line;
+}
+
+/* Hero visual backdrop: the same light grey gradient as each project's home tile */
+.jp {
+  --jp-hero-bg: radial-gradient(120% 100% at 50% 40%, #f2f5fb 0%, #e3e9f5 55%, #d3dcee 100%);
+}
+
+.jp--linemate {
+  --jp-hero-bg: radial-gradient(120% 100% at 50% 40%, #f1f3f6 0%, #e5e9ee 55%, #d8dde5 100%);
+}
+
+.jp--allwork {
+  --jp-hero-bg: radial-gradient(120% 100% at 50% 40%, #f3f4f9 0%, #e5e7f1 55%, #d6d9e8 100%);
+}
+
+.jp-hero__figure .case-figure__frame,
+.jp-hero__phones {
+  border-color: transparent;
+  background: var(--jp-hero-bg);
+}
+
+/* Research matrix (wide screens): "01 게스트 가입" on one line, and every cell in a row centred
+   vertically so the three columns read as one aligned line */
+@media (min-width: 48rem) {
+  .jp-matrix--two tbody th,
+  .jp-matrix--two tbody td {
+    vertical-align: middle;
+  }
+
+  .jp-matrix--two .jp-matrix__num,
+  .jp-matrix--two .jp-matrix__item {
+    display: inline;
+  }
+
+  .jp-matrix--two .jp-matrix__num {
+    margin: 0 var(--space-2) 0 0;
+    font-size: var(--text-base);
+    letter-spacing: 0;
+  }
+
+  /* Wide enough for the number and item on one line */
+  .jp-matrix--two thead th:first-child {
+    width: 13.5rem;
+  }
+
+  .jp-matrix--two tbody th {
+    white-space: nowrap;
+  }
+}
+
+/* Natural line breaks across the case studies:
+   running text avoids a lone word on its last line; short titles split into even lines.
+   (Korean already wraps between words: word-break: keep-all on :lang(ko) body.) */
+.jp :is(p, li, td, th, dd, figcaption, blockquote) {
+  text-wrap: pretty;
+}
+
+.jp :is(.jp-h3, .jp-figtitle, .jp-decision__title, .jp-shortcut__title, .jp-target__title, .jp-next__title) {
+  text-wrap: balance;
+}
+
+/* Wide screens: a "\n" in the copy starts a new line (set by hand where a sentence should start on its own line) */
+@media (min-width: 48rem) {
+  .jp-prose p {
+    white-space: pre-line;
+  }
+}

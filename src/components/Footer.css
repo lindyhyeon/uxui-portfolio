@@ -1,0 +1,89 @@
+/*
+ * Full-viewport dark footer. <main> sits above it (white, higher z-index),
+ * so content shifted upward by --reveal stays hidden until the page scrolls past.
+ */
+.site-footer {
+  --color-accent: var(--color-inverse-text);
+  position: relative;
+  z-index: 0;
+  background: #000000;
+  color: var(--color-inverse-text);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* clear the sticky header, which stays over the footer */
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vw, 2.5rem));
+  padding-bottom: clamp(2rem, 1.5rem + 2vw, 4rem);
+  transform: translateY(var(--reveal, 0px));
+  will-change: transform;
+}
+
+.site-footer__cta {
+  align-self: center;
+  padding-block: var(--space-8);
+}
+
+.site-footer__heading {
+  max-width: 20em;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem); /* 32 → 48px */
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.site-footer__mail {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+  text-decoration-color: var(--color-inverse-muted);
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.site-footer__mail:hover {
+  text-decoration-color: currentColor;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  font-size: var(--text-base);
+  letter-spacing: -0.01em;
+  color: var(--color-inverse-text);
+}
+
+.site-footer__links {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Outline pill buttons; fill white on hover. */
+.footer-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  color: var(--color-inverse-text);
+  text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.footer-button:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+}

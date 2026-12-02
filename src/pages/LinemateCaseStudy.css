@@ -1,0 +1,841 @@
+/*
+ * Linemate Host Admin case study. Builds on CaseStudy.css (shared with JOI);
+ * only Linemate-specific layouts and the brand accent live here.
+ */
+.cs--linemate {
+  --lm-brand: #377bff; /* Linemate blue, from the supplied designs: fills and rules */
+  --cs-accent: #2a62d6; /* brand blue darkened for text: 5.5:1 on white */
+  --cs-accent-soft: #eef4ff;
+  --cs-feature-bg: #f4f8ff; /* faint brand tint for the session status band */
+  /* Desktop: where the text column starts (after the eyebrow rail) */
+  --lm-text-col: calc((100% - var(--space-6)) * 0.25 + var(--space-6));
+}
+
+.cs-hero .lm-hero-eyebrow {
+  margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+
+/* Small uppercase label above a visual or a group */
+.lm-steplabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--cs-accent);
+}
+
+/* Status colors sampled from the supplied calendar (darkened where needed for text contrast) */
+.lm-tone--open { color: #2a62d6; }
+.lm-tone--closed { color: #5c636a; }
+.lm-tone--paused { color: #a82db6; }
+.lm-tone--progress { color: #2c7f5e; }
+.lm-tone--done { color: #5c636a; }
+.lm-tone--cancelled { color: #d12c2c; }
+
+/* A close-up cut from the calendar */
+.lm-crop {
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+@media (min-width: 64rem) {
+  .lm-model,
+  .lm-steps,
+  .lm-detail,
+  .lm-statuses,
+  .lm-outcome {
+    margin-left: var(--lm-text-col);
+  }
+}
+
+/* ——— Design goal: event · session · booking ——— */
+.lm-model {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.lm-model dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.lm-model__item {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.lm-model__item dt {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+}
+
+.lm-model__item dd {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.lm-model__text {
+  color: var(--color-text-muted);
+}
+
+.lm-model__example {
+  justify-self: start;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--cs-accent-soft);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--cs-accent);
+}
+
+@media (min-width: 48rem) {
+  .lm-model dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Each level sits inside the one before it */
+  .lm-model__item {
+    position: relative;
+  }
+
+  .lm-model__item:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    top: 50%;
+    right: calc(var(--space-3) * -0.5 - 0.3rem);
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+  }
+}
+
+/* ——— Event setup: three steps ——— */
+.lm-steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.lm-steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--lm-brand);
+}
+
+.lm-steps__name {
+  display: grid;
+  gap: var(--space-1);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+}
+
+.lm-steps__text {
+  color: var(--color-text-muted);
+}
+
+.lm-steps li .case-figure {
+  margin-top: var(--space-3);
+}
+
+/* Supplied setup screens: full column width, a hairline instead of a gray frame */
+.lm-steps__shot .case-figure__frame {
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--color-line);
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .lm-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* With screens added, use the full width so fields stay readable */
+@media (min-width: 64rem) {
+  .lm-steps--shots {
+    margin-left: 0;
+  }
+}
+
+/* Address visibility: a design decision inside setup, kept small */
+.lm-detail {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--cs-prose);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-left: 2px solid var(--cs-accent);
+  background: var(--color-surface, #f6f6f4);
+}
+
+.lm-detail__figure {
+  max-width: 26rem;
+}
+
+.lm-detail__figure .case-figure__frame {
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.lm-detail__text {
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+/* ——— Calendar first: week → session card (→ details) ——— */
+.lm-sequence {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.lm-sequence ol {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-sequence__step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Phones see part of the week; wider screens the whole week */
+.lm-crop--wide {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .lm-crop--wide {
+    display: block;
+  }
+
+  .lm-crop--narrow {
+    display: none;
+  }
+}
+
+/* The selected card is shown larger than in the calendar */
+.lm-sequence__step--2 .lm-crop {
+  width: min(100%, 15rem);
+}
+
+@media (min-width: 48rem) {
+  .lm-sequence ol {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .lm-sequence ol:has(> :nth-child(3)) {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.9fr) minmax(0, 1.6fr);
+  }
+
+  .lm-sequence__step {
+    position: relative;
+  }
+
+  .lm-sequence__step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: calc(var(--space-7) * -0.5 - 0.5rem);
+    font-size: 1.25rem;
+    color: var(--lm-brand);
+  }
+
+  .lm-sequence__step--2 .lm-crop {
+    width: 100%;
+  }
+}
+
+/* ——— Session status: the two action menus come first ——— */
+.lm-menus {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.lm-menus__row {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-menu {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.lm-menu__state {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.lm-menu__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.lm-menu__list li {
+  padding: var(--space-3) var(--space-4);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  font-weight: var(--weight-medium);
+}
+
+.lm-menu__list li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+/* The action that differs between the two menus */
+.lm-menu__list li:first-child {
+  color: var(--cs-accent);
+}
+
+/* With the supplied screens: the screen is the card */
+.lm-menu--shot {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.lm-menu--shot .lm-menu__none {
+  padding: 0;
+}
+
+.lm-menu--shot .lm-screen {
+  width: min(100%, 17rem);
+}
+
+/* A supplied screen, cut to its card */
+.lm-screen {
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.lm-screen--refund {
+  width: min(100%, 28rem);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.lm-screen--guest {
+  width: min(100%, 22rem);
+  border-radius: 24px;
+}
+
+.lm-case__shot {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Cancelled: the menu is gone; only the record remains */
+.lm-menu--none {
+  border-style: dashed;
+  background: transparent;
+}
+
+.lm-menu__none {
+  padding: var(--space-3) 0;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .lm-menus__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lm-menus__note {
+  max-width: var(--cs-prose);
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+@media (min-width: 64rem) {
+  .lm-menus__note {
+    margin-left: var(--lm-text-col);
+  }
+}
+
+/* All statuses (small), then the changes hosts make */
+.lm-statuses {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--cs-prose);
+}
+
+.lm-statuses > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.lm-statuses__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-statuses__list li {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.lm-transitions {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.lm-transitions th,
+.lm-transitions td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lm-transitions thead th {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.lm-transitions tbody th {
+  font-weight: var(--weight-semibold);
+}
+
+.lm-transitions td {
+  color: var(--color-text-muted);
+}
+
+/* ——— Cancellations & refunds: two situations ——— */
+.lm-case {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lm-case + .lm-case {
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-line);
+}
+
+.lm-case__reason {
+  max-width: var(--cs-prose);
+  color: var(--color-text-muted);
+}
+
+.lm-case__flow {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.lm-case__flow .case-figure__caption,
+.lm-cancel__caption {
+  max-width: var(--cs-prose);
+}
+
+.lm-cancel {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.lm-cancel__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.lm-cancel__side .lm-crop {
+  width: min(100%, 15rem);
+}
+
+@media (min-width: 48rem) {
+  /* Host and guest side by side, one caption below both */
+  .lm-cancel--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .lm-cancel--pair .lm-cancel__caption {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .lm-case {
+    margin-left: var(--lm-text-col);
+  }
+}
+
+/* ——— Outcome ——— */
+.lm-outcome .cs-col {
+  gap: var(--space-2);
+}
+
+.cs--linemate .cs-question {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 64rem) {
+  .cs--linemate .cs-question {
+    margin-left: var(--lm-text-col);
+  }
+}
+
+/* ═══════════════ Linemate Guest App ═══════════════ */
+
+/* Hero: two phone screens, kept narrower than a desktop screenshot */
+.lm-guest-hero {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* Overview: the whole guest flow in one line; the covered moments are numbered */
+.lm-journey {
+  display: grid;
+  gap: var(--space-3);
+  margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+}
+
+.lm-journey ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-journey li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.lm-journey li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: calc(var(--space-5) * -0.5 - 0.45rem);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.lm-journey li.is-marked {
+  color: var(--cs-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.lm-journey__mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 999px;
+  background: var(--cs-accent-soft);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-accent);
+}
+
+/* Problem: sign-up → before booking → after booking, one line */
+.lm-moments {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-moments a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.lm-moments a:hover,
+.lm-moments a:focus-visible {
+  border-color: var(--lm-brand);
+}
+
+@media (min-width: 48rem) {
+  .lm-moments {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .lm-moments li {
+    position: relative;
+  }
+
+  .lm-moments li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: calc(var(--space-6) * -0.5 - 0.45rem);
+    transform: translateY(-50%);
+    color: var(--lm-brand);
+  }
+}
+
+/* Each design section opens with the guest's situation */
+.lm-situation {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--cs-accent);
+  color: var(--color-text);
+}
+
+/* 01 Sign-up: what each role needs */
+.lm-roles {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-roles li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.lm-roles__method {
+  margin-top: var(--space-1);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.lm-roles__note {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .lm-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lm-signup-pair {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .lm-signup-pair {
+    grid-template-columns: minmax(0, var(--pair-a, 1fr)) minmax(0, var(--pair-b, 1fr));
+    align-items: start;
+  }
+}
+
+/* The helper text under the guest email field */
+.lm-notice {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--cs-prose);
+}
+
+.lm-notice__copy {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.lm-notice__copy blockquote {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-weight: var(--weight-medium);
+}
+
+.lm-inquiry {
+  max-width: 24rem;
+}
+
+/* 03 After booking: the whole card, then the banner close-up (largest scene) */
+.lm-mycard {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.lm-mycard__row {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.lm-mycard__card,
+.lm-mycard__close {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.lm-mycard__phone {
+  width: min(100%, 22rem);
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.lm-mycard__zoom {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+@media (min-width: 48rem) {
+  .lm-mycard__row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+}
+
+.lm-mycard .case-figure__caption {
+  max-width: var(--cs-prose);
+}
+
+.lm-related {
+  max-width: var(--cs-prose);
+  color: var(--color-text-muted);
+}
+
+.lm-related a {
+  font-weight: var(--weight-semibold);
+  color: var(--cs-accent);
+}
+
+/* MVP scope: who starts the contact */
+.lm-contrast {
+  display: grid;
+  gap: 0;
+  max-width: var(--cs-prose);
+  margin: 0;
+}
+
+.lm-contrast__row {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.lm-contrast__row:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.lm-contrast__row dt {
+  font-weight: var(--weight-semibold);
+}
+
+.lm-contrast__row dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.lm-contrast__status {
+  padding: 0.0625rem 0.625rem;
+  border: 1px solid var(--cs-accent);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--cs-accent);
+  white-space: nowrap;
+}
+
+.lm-contrast__row.is-deferred .lm-contrast__status {
+  border-color: var(--color-line);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .lm-contrast__row {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lm-moments,
+  .lm-roles,
+  .lm-notice,
+  .lm-inquiry,
+  .lm-related,
+  .lm-contrast,
+  .lm-signup-pair {
+    margin-left: var(--lm-text-col);
+  }
+
+  .lm-mycard .case-figure__caption {
+    margin-left: 0;
+  }
+}
+
+.lm-related--end {
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}

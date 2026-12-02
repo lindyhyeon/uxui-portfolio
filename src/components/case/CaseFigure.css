@@ -1,0 +1,161 @@
+.case-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-figure__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.case-figure--surface .case-figure__frame {
+  background: var(--cs-surface);
+}
+
+/* Screenshots keep their own colors: contained, never cropped. */
+.case-figure__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.case-figure--surface .case-figure__img {
+  padding: clamp(0.75rem, 0.4rem + 1.6vw, 2.5rem);
+}
+
+.case-figure__zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.case-figure__hint {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.case-figure__zoom:hover .case-figure__hint,
+.case-figure__zoom:focus-visible .case-figure__hint {
+  opacity: 1;
+}
+
+.case-figure__zoom:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Placeholder: same footprint as the final image, clearly marked as missing. */
+.case-figure__placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px dashed var(--cs-placeholder-line);
+  border-radius: inherit;
+  background: var(--cs-placeholder);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.case-figure__placeholder-id {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.case-figure__placeholder-text {
+  max-width: 22em;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.case-figure__caption {
+  margin-top: var(--space-3);
+  max-width: 42rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ——— Enlarged view ——— */
+.zoom {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(250 250 249 / 0.98);
+  color: var(--color-text);
+}
+
+.zoom::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.zoom[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.zoom__bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--gutter);
+}
+
+.zoom__close {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.zoom__close:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Scrolls inside the dialog when the image is larger than the screen. */
+.zoom__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--gutter) var(--gutter);
+}
+
+.zoom__img {
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* On phones, show dense screenshots near their real size and let them pan. */
+@media (max-width: 47.99rem) {
+  .zoom__img {
+    max-width: 64rem; /* natural size, up to ~1024px wide */
+  }
+}

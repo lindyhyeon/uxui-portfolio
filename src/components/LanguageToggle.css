@@ -1,0 +1,45 @@
+/* EN / KR in the header, after the menu: the current language in ink, the other muted. */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  padding-left: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-left: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.lang-toggle__item {
+  display: flex;
+  align-items: center;
+}
+
+.lang-toggle__sep {
+  padding-inline: 0.125rem;
+  color: var(--color-text-muted);
+}
+
+.lang-toggle__button {
+  min-width: 2.25rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.lang-toggle__button:hover {
+  color: var(--color-text);
+}
+
+.lang-toggle__button[aria-pressed="true"] {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
