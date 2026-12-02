@@ -64,6 +64,8 @@
     grid-template-rows: auto 1fr;
     min-height: calc(100vh - var(--header-h));
     min-height: calc(100svh - var(--header-h));
+    /* Capped at the height it has on a 1440×900 screen, so taller screens show the projects below */
+    min-height: min(calc(100svh - var(--header-h)), 50.5rem);
     column-gap: var(--space-8);
     row-gap: clamp(6rem, 2rem + 10vw, 14rem);
     padding-top: clamp(3rem, 2rem + 2vw, 3rem);
