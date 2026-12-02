@@ -9,12 +9,14 @@ import { gp } from "./content/guestProject";
 import { gpKo } from "./content/guestProject.ko";
 import { ui } from "./content/site";
 import { LangProvider, usePick } from "./i18n";
+import { useInitialScroll } from "./scroll";
 
 
 const titles = { en: gp.meta.title, ko: gpKo.meta.title };
 
 function Page() {
   const t = usePick(ui);
+  useInitialScroll();
   return (
     <>
       <a className="skip-link" href="#main">

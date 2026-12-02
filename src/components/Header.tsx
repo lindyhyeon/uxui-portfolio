@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { homeHref, ROOT, site, ui } from "../content/site";
 import { usePick } from "../i18n";
 import { LanguageToggle } from "./LanguageToggle";
+import { scrollToSection } from "../scroll";
 import "./Header.css";
 
 export function Header() {
@@ -69,7 +70,10 @@ export function Header() {
                 <a
                   className="site-nav__link"
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    setOpen(false);
+                    scrollToSection(e, item.href);
+                  }}
                 >
                   {item.label}
                 </a>

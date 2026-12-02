@@ -9,12 +9,14 @@ import { jp } from "./content/joiProject";
 import { jpKo } from "./content/joiProject.ko";
 import { ui } from "./content/site";
 import { LangProvider, usePick } from "./i18n";
+import { useInitialScroll } from "./scroll";
 
 
 const titles = { en: jp.meta.title, ko: jpKo.meta.title };
 
 function Page() {
   const t = usePick(ui);
+  useInitialScroll();
   return (
     <>
       <a className="skip-link" href="#main">

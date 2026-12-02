@@ -9,12 +9,14 @@ import { aw } from "./content/allworkProject";
 import { awKo } from "./content/allworkProject.ko";
 import { ui } from "./content/site";
 import { LangProvider, usePick } from "./i18n";
+import { useInitialScroll } from "./scroll";
 
 
 const titles = { en: aw.meta.title, ko: awKo.meta.title };
 
 function Page() {
   const t = usePick(ui);
+  useInitialScroll();
   return (
     <>
       <a className="skip-link" href="#main">
