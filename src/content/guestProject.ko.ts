@@ -156,8 +156,8 @@ export const gpKo: typeof gp = {
 
   next: {
     label: "Next case study",
-    title: "홈 이탈률을 낮춘 일자리 탐색 개선",
-    href: "/work/allwork/index.html",
+    title: "이슈 모니터링 중심의 IoT 대시보드 재설계",
+    href: "/work/joi/index.html",
   },
 };
 

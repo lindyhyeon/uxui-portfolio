@@ -265,7 +265,7 @@ export const jpKo: typeof jp = {
 
   next: {
     label: "Next case study",
-    title: "한국인과 외국인 게스트를 위한 가입·안내 설계",
-    href: "/work/linemate-guest/index.html",
+    title: "홈 이탈률을 낮춘 일자리 탐색 개선",
+    href: "/work/allwork/index.html",
   },
 };

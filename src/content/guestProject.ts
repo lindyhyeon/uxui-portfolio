@@ -295,8 +295,8 @@ export const gp = {
 
   next: {
     label: "Next case study",
-    title: "Redesigning Job Search to Reduce Homepage Bounce Rate",
-    href: "/work/allwork/index.html",
+    title: "Redesigning an IoT Dashboard for Issue Monitoring",
+    href: "/work/joi/index.html",
   },
 };
 

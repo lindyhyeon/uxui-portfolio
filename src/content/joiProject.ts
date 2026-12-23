@@ -273,8 +273,8 @@ export const jp = {
 
   next: {
     label: "Next case study",
-    title: "Designing Sign-Up and Event Updates for Global Guests",
-    href: "/work/linemate-guest/index.html",
+    title: "Redesigning Job Search to Reduce Homepage Bounce Rate",
+    href: "/work/allwork/index.html",
   },
 };
 

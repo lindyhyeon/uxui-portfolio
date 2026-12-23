@@ -15,6 +15,7 @@ export default defineConfig({
         joi: fileURLToPath(new URL("./work/joi/index.html", import.meta.url)),
         linemateGuest: fileURLToPath(new URL("./work/linemate-guest/index.html", import.meta.url)),
         allwork: fileURLToPath(new URL("./work/allwork/index.html", import.meta.url)),
+        meetingRoom: fileURLToPath(new URL("./work/meeting-room/index.html", import.meta.url)),
       },
     },
   },

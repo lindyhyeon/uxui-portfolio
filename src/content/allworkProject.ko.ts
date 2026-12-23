@@ -195,8 +195,8 @@ export const awKo: AwContent = {
 
   next: {
     label: "Next case study",
-    title: "이슈 모니터링 중심의 IoT 대시보드 재설계",
-    href: "/work/joi/index.html",
+    title: "실제 사용에 맞춰 움직이는 회의실 자동화 설계",
+    href: "/work/meeting-room/index.html",
   },
 };
 

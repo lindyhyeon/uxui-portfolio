@@ -53,9 +53,9 @@ export const projects: Project[] = [
     title: "Designing Meeting Room Automation Around Actual Use",
     description:
       "I connected meeting bookings with room occupancy so lights and climate control turn on and off based on how rooms are actually used.",
-    href: null,
+    href: "/work/meeting-room/index.html",
     backdrop: TILE_BG.meeting,
-    image: { src: "/images/projects/meeting-room.png", alt: "Office space screen showing meeting room status and device controls, with a phone notification asking whether the room is still in use", fit: "contain" },
+    image: { src: "/images/projects/meeting-room.png", alt: "Spaces screen with an enlarged Room 108 card marked Empty and a prompt asking whether the room is still in use", fit: "contain" },
   },
   {
     slug: "linemate-guest",
@@ -96,7 +96,7 @@ export const projectsKo: Record<string, Pick<Project, "category" | "title" | "de
     category: "B2B · 웹·모바일",
     title: "실제 사용에 맞춰 움직이는\n회의실 자동화 설계",
     description: "회의 예약과 재실 상태를 연동해, 실제 회의실 사용에 맞춰 조명·냉난방이 자동으로 켜지고 꺼지는 흐름을 설계했습니다.",
-    alt: "회의실 상태와 기기 제어가 보이는 공간 화면과, 회의실을 계속 사용하는지 묻는 휴대폰 알림",
+    alt: "108호 회의실 카드가 ‘비어 있음’으로 확대된 공간 화면과, 회의실을 계속 사용하는지 묻는 팝업",
   },
   "joi-dashboard": {
     category: "B2B · 웹 대시보드",

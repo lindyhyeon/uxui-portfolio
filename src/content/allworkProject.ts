@@ -322,8 +322,8 @@ export const aw: AwContent = {
 
   next: {
     label: "Next case study",
-    title: "Redesigning an IoT Dashboard for Issue Monitoring",
-    href: "/work/joi/index.html",
+    title: "Designing Meeting Room Automation Around Actual Use",
+    href: "/work/meeting-room/index.html",
   },
 };
 
