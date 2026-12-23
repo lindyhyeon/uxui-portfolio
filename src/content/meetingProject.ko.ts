@@ -168,6 +168,26 @@ export const mrKo: MrContent = {
     body: [
       "클로드 코드로 구축한 화면에서 색상·간격·모서리 값을 공통 토큰으로 연결하고 구조화했습니다.\nAI로 기존 값을 수집한 뒤 직접 토큰화 기준을 검토했고, 개발자가 활용할 수 있도록 토큰과 컴포넌트를 코드로 구현했습니다.",
     ],
+    tokens: {
+      title: "개별 스타일을 공통 토큰으로 연결",
+      text: "디자인 공통 토큰을 코드로 구현해 일관된 스타일을 적용했습니다.",
+      before: "화면마다 다른 강조색",
+      after: "공통 토큰",
+      value: "90%",
+      unit: "감소",
+      metric: "색상 변경 시 수정 지점",
+      metricNote: "개별 20곳 → 공통 토큰 2곳",
+    },
+    components: {
+      title: "반복 UI를 공통 컴포넌트로 구성",
+      text: "버튼·카드·칩을 속성으로 정의해 여러 화면에서 재사용할 수 있게 했습니다.",
+      office: "316호 사무실",
+      occupied: "사람 있음",
+      prompt: "온도가 불편한가요?",
+      promptNote: "의견은 담당자에게 전달되어 처리됩니다.",
+      cold: "춥다",
+      hot: "덥다",
+    },
   },
 
   outcome: {
@@ -228,11 +248,5 @@ export const mrImageTextKo: Record<keyof typeof mrImages, { alt: string; request
     alt: "왼쪽: 예약자에게 온 ‘108호 회의실 디스플레이 켜지지 않음’ 잠금화면 알림. 오른쪽: 자동 감지로 접수된 관리자 화면의 상세, 자동 재시도 실패, ‘처리 시작’ 버튼과 처리 이력",
     src: "/images/meeting/ko/s3.png",
     ratio: 2200 / 1104,
-  },
-  system: {
-    request: "토큰과 컴포넌트",
-    alt: "왼쪽: 화면마다 조금씩 다른 강조색 4개를 하나의 공통 토큰 blue/600 → button/primary/default → --button-primary-default로 연결해 수정 지점이 20곳에서 2곳으로 줄어든 모습. 오른쪽: Badge/Brand/md, Button/Secondary/md, FeedbackPrompt 컴포넌트로 구성된 사무실 카드",
-    src: "/images/meeting/ko/ds.png",
-    ratio: 2528 / 868,
   },
 };

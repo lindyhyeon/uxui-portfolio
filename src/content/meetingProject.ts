@@ -52,13 +52,6 @@ export const mrImages = {
     2200 / 1140,
     "/images/meeting/en/s3.png",
   ),
-  system: img(
-    "MR6",
-    "Tokens and components",
-    "Left: four slightly different accent colors mapped to one shared token, blue/600 → button/primary/default → --button-primary-default, cutting the places to edit from 20 to 2. Right: an office card built from Badge/Brand/md, Button/Secondary/md and FeedbackPrompt components",
-    2528 / 868,
-    "/images/meeting/en/ds.png",
-  ),
 } satisfies Record<string, CaseImage>;
 
 type Card = { lead: string; text: string };
@@ -118,6 +111,26 @@ export type MrContent = {
     label: string;
     title: string;
     body: string[];
+    tokens: {
+      title: string;
+      text: string;
+      before: string;
+      after: string;
+      value: string;
+      unit: string;
+      metric: string;
+      metricNote: string;
+    };
+    components: {
+      title: string;
+      text: string;
+      office: string;
+      occupied: string;
+      prompt: string;
+      promptNote: string;
+      cold: string;
+      hot: string;
+    };
   };
   outcome: {
     label: string;
@@ -298,6 +311,26 @@ export const mr: MrContent = {
       "On screens built with Claude Code, I linked colors, spacing and corner radii to shared tokens and gave them a structure.",
       "AI collected the existing values; I reviewed the rules for turning them into tokens myself, and implemented the tokens and components in code so developers could use them.",
     ],
+    tokens: {
+      title: "Linking one-off styles to shared tokens",
+      text: "Shared design tokens are implemented in code for a consistent style.",
+      before: "Accent colors differ per screen",
+      after: "Shared token",
+      value: "90%",
+      unit: "fewer",
+      metric: "Places to edit when a color changes",
+      metricNote: "20 one-off values → 2 shared tokens",
+    },
+    components: {
+      title: "Building repeated UI as shared components",
+      text: "Buttons, cards and chips are defined by properties and reused across screens.",
+      office: "Office 316",
+      occupied: "Occupied",
+      prompt: "Is the temperature uncomfortable?",
+      promptNote: "Your feedback goes to the person in charge.",
+      cold: "Cold",
+      hot: "Hot",
+    },
   },
 
   outcome: {

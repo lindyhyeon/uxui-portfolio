@@ -44,6 +44,7 @@ export function MeetingProject() {
   const active = useActive(tocIds);
   useReveal();
   const { s1, s2, s3 } = c.solutions;
+  const ds = c.system;
 
   const img =
     lang === "ko"
@@ -295,7 +296,82 @@ export function MeetingProject() {
               <div className="jp-prose">
                 <Paras items={c.system.body} />
               </div>
-              <Fig image={img.system} />
+              <div className="mr-ds">
+                <section className="mr-ds__card aw-rv" aria-labelledby="mr-ds-1">
+                  <p className="mr-ds__head">
+                    <span className="mr-num">01</span>
+                    <strong id="mr-ds-1">{ds.tokens.title}</strong>
+                  </p>
+                  <p className="mr-ds__text">{ds.tokens.text}</p>
+                  <div className="mr-ds__tokens">
+                    <div>
+                      <p className="mr-ds__cap">{ds.tokens.before}</p>
+                      <div className="mr-ds__dots" aria-hidden="true">
+                        {["#5268ff", "#4c63f0", "#4a64e6", "#5a5fe0"].map((c) => (
+                          <i key={c} style={{ background: c }} />
+                        ))}
+                      </div>
+                      <p className="mr-ds__hex">#5268FF · #4C63F0 · #4A64E6 · #5A5FE0</p>
+                    </div>
+                    <span className="mr-ds__arrow" aria-hidden="true">→</span>
+                    <div>
+                      <p className="mr-ds__cap">{ds.tokens.after}</p>
+                      <dl className="mr-ds__chain">
+                        <div>
+                          <dt>Primitive</dt>
+                          <dd>blue/600</dd>
+                        </div>
+                        <div>
+                          <dt>Semantic</dt>
+                          <dd>button/primary/default</dd>
+                        </div>
+                        <div>
+                          <dt>Code</dt>
+                          <dd>--button-primary-default</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <p className="mr-ds__metric">
+                    <span className="mr-ds__value">
+                      {ds.tokens.value} <small>{ds.tokens.unit}</small>
+                    </span>
+                    <strong>{ds.tokens.metric}</strong>
+                    <span>{ds.tokens.metricNote}</span>
+                  </p>
+                </section>
+
+                <section className="mr-ds__card aw-rv" aria-labelledby="mr-ds-2">
+                  <p className="mr-ds__head">
+                    <span className="mr-num">02</span>
+                    <strong id="mr-ds-2">{ds.components.title}</strong>
+                  </p>
+                  <p className="mr-ds__text">{ds.components.text}</p>
+                  <div className="mr-ds__stage">
+                    <div className="mr-ds__office" aria-hidden="true">
+                      <p className="mr-ds__office-head">
+                        <strong>{ds.components.office}</strong>
+                        <span className="mr-ds__badge">{ds.components.occupied}</span>
+                      </p>
+                      <div className="mr-ds__prompt">
+                        <p>
+                          <strong>{ds.components.prompt}</strong>
+                          <small>{ds.components.promptNote}</small>
+                        </p>
+                        <p className="mr-ds__btns">
+                          <span>✳ {ds.components.cold}</span>
+                          <span>☀ {ds.components.hot}</span>
+                        </p>
+                      </div>
+                    </div>
+                    <ul className="mr-ds__names">
+                      <li>Badge/Brand/md</li>
+                      <li>FeedbackPrompt</li>
+                      <li>Button/Secondary/md</li>
+                    </ul>
+                  </div>
+                </section>
+              </div>
             </Block>
 
             {/* 07 Outcome */}
